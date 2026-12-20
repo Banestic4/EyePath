@@ -1,0 +1,275 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EyePath — Active Navigation (High Contrast Dark)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9eabae2bf44cff31===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-navy': '#07182E',
+        'eyepath-blue': '#087FD6',
+        'deep-iris-blue': '#064E8A',
+        'sunflower-gold': '#FFB703',
+        'on-sunflower-gold': '#07182E',
+        'success': '#12805C',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4EF',
+        'on-success-container': '#003826',
+        'caution': '#B77900',
+        'on-caution': '#1F1F1F',
+        'caution-container': '#FFF4DC',
+        'on-caution-container': '#452B00',
+        'danger': '#C81E1E',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FDECEC',
+        'on-danger-container': '#690005',
+        'light-primary': '#064E8A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D3E4FF',
+        'light-on-primary-container': '#001C38',
+        'light-secondary': '#07182E',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#F7FAFC',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-container': '#EEF1F3',
+        'light-on-surface': '#0B1F33',
+        'light-on-surface-variant': '#36485E',
+        'light-outline': '#4E6077',
+        'light-outline-variant': '#C3C7C9',
+        'dark-primary': '#FFB703',
+        'dark-on-primary': '#07182E',
+        'dark-primary-container': '#064E8A',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#67AFFF',
+        'dark-on-secondary': '#07182E',
+        'dark-surface': '#07182E',
+        'dark-surface-card': '#0B1F33',
+        'dark-surface-container': '#1F3246',
+        'dark-on-surface': '#F7FAFC',
+        'dark-on-surface-variant': '#D1E4FF',
+        'dark-outline': '#9AADC6',
+        'dark-outline-variant': '#36485E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'card': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['18px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-dark-surface flex flex-col pb-36">
+
+    <!-- High Contrast Dark Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-sm bg-dark-surface-card border-b-2 border-dark-outline-variant">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-rounded text-[28px] text-dark-primary" aria-hidden="true">navigation</span>
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">To: Lecture Hall</span>
+          <span class="font-label text-label-sm text-dark-primary" data-design-text-token="label-sm">140m left · ETA 2 min</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs">
+        <a href="../07-active-navigation/ActiveNavigation.html" class="inline-flex items-center gap-gutter-xs min-h-[56px] px-gutter-md rounded-full bg-dark-surface-container border-2 border-dark-outline text-dark-on-surface font-label text-label-sm">
+          <span class="material-symbols-rounded text-[20px]" aria-hidden="true">light_mode</span>
+          <span data-design-text-token="label-sm">Light</span>
+        </a>
+        <button type="button" onclick="speak(&#39;High contrast mode. Turn right in 15 metres toward Main Lecture Hall.&#39;)" class="inline-flex items-center gap-gutter-xs min-h-[56px] px-gutter-md rounded-full bg-dark-primary text-dark-on-primary font-label text-label-md">
+          <span class="material-symbols-rounded text-[22px]" aria-hidden="true">volume_up</span>
+          <span data-design-text-token="label-md">Read</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="px-page-margin py-gutter-md flex flex-col gap-gutter-md">
+      <!-- High Contrast Sunflower Gold Instruction Card -->
+      <article class="rounded-card bg-dark-primary text-dark-on-primary p-gutter-lg flex flex-col gap-gutter-sm border-2 border-dark-on-surface">
+        <div class="flex items-center justify-between">
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-midnight-navy text-dark-on-surface font-label text-label-sm" data-design-text-token="label-sm">Next Turn · 15m</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Weak GPS · Using Device</span>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <span class="material-symbols-rounded text-[52px] text-midnight-navy shrink-0" aria-hidden="true">turn_right</span>
+          <h1 class="font-display text-display-lg-mobile text-balance" data-design-text-token="display-lg-mobile">
+            Turn right in 15 metres
+          </h1>
+        </div>
+        <p class="font-label text-label-md" data-design-text-token="label-md">
+          Walk straight 125m to SLT Main Lecture Theatre.
+        </p>
+      </article>
+
+      <!-- High Contrast Dark Map -->
+      <section aria-label="High contrast campus map" class="rounded-card bg-dark-surface-card border-2 border-dark-outline overflow-hidden">
+        <div class="relative w-full h-56 bg-midnight-navy">
+          <svg viewBox="0 0 350 220" class="w-full h-full" role="img" aria-label="High contrast dark mode map showing route line in sunflower gold and live location">
+            <rect width="350" height="220" fill="#07182E"></rect>
+            <rect x="24" y="24" width="90" height="52" rx="10" fill="#1F3246" stroke="#9AADC6" stroke-width="2"></rect>
+            <text x="69" y="54" text-anchor="middle" fill="#F7FAFC" font-size="11" font-weight="700">Library</text>
+            <rect x="220" y="20" width="106" height="58" rx="10" fill="#1F3246" stroke="#FFB703" stroke-width="3"></rect>
+            <text x="273" y="53" text-anchor="middle" fill="#FFB703" font-size="11" font-weight="800">Lecture Hall</text>
+            <path d="M145 205 V110 H273 V82" stroke="#1F3246" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M145 190 V110 H273 V86" stroke="#FFB703" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="145" cy="170" r="14" fill="#FFFFFF"></circle>
+            <circle cx="145" cy="170" r="10" fill="#087FD6"></circle>
+            <circle cx="273" cy="84" r="12" fill="#FFB703" stroke="#FFFFFF" stroke-width="3"></circle>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Large High Contrast Controls -->
+      <div class="grid grid-cols-3 gap-gutter-xs">
+        <button type="button" onclick="speak(&#39;Turn right in 15 metres toward Main Lecture Hall.&#39;)" class="min-h-[56px] px-gutter-sm rounded-full bg-dark-primary text-dark-on-primary font-label text-label-md flex items-center justify-center gap-gutter-xs">
+          <span class="material-symbols-rounded text-[20px]" aria-hidden="true">replay</span>
+          <span data-design-text-token="label-md">Repeat</span>
+        </button>
+        <button type="button" class="min-h-[56px] px-gutter-sm rounded-full bg-dark-surface-container border-2 border-dark-on-surface text-dark-on-surface font-label text-label-md flex items-center justify-center gap-gutter-xs">
+          <span class="material-symbols-rounded text-[20px]" aria-hidden="true">pause</span>
+          <span data-design-text-token="label-md">Pause</span>
+        </button>
+        <a href="../05-home-dashboard/HomeDashboard.html" class="min-h-[56px] px-gutter-sm rounded-full bg-danger text-on-danger border-2 border-dark-on-surface font-label text-label-md flex items-center justify-center gap-gutter-xs">
+          <span class="material-symbols-rounded text-[20px]" aria-hidden="true">stop</span>
+          <span data-design-text-token="label-md">End</span>
+        </a>
+      </div>
+    </main>
+
+    <!-- Persistent Raised Red SOS + 5-Tab Bottom Navigation (Dark) -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 flex flex-col items-center">
+      <a href="../13-sos-emergency/SOSEmergency.html" class="-mb-3 z-40 inline-flex items-center justify-center gap-gutter-xs min-h-[56px] px-gutter-lg rounded-full bg-danger text-on-danger border-4 border-dark-surface font-label text-label-lg shadow-md">
+        <span class="material-symbols-rounded text-[24px]" aria-hidden="true">sos</span>
+        <span data-design-text-token="label-lg">SOS Emergency</span>
+      </a>
+      <nav aria-label="Primary navigation" class="w-full bg-dark-surface-card border-t-2 border-dark-outline pt-4 pb-gutter-sm px-gutter-xs grid grid-cols-5 gap-gutter-xs">
+        <a href="../05-home-dashboard/HomeDashboard.html" class="flex flex-col items-center justify-center min-h-[56px] rounded-md text-dark-on-surface-variant">
+          <span class="material-symbols-rounded text-[24px]" aria-hidden="true">home</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+        </a>
+        <a href="../08-active-navigation-dark/ActiveNavigationDark.html" aria-current="page" class="flex flex-col items-center justify-center min-h-[56px] rounded-md bg-dark-primary text-dark-on-primary">
+          <span class="material-symbols-rounded text-[24px]" aria-hidden="true">map</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Map</span>
+        </a>
+        <a href="../10-live-ai-vision/LiveAIVision.html" class="flex flex-col items-center justify-center min-h-[56px] rounded-md text-dark-on-surface-variant">
+          <span class="material-symbols-rounded text-[24px]" aria-hidden="true">visibility</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Vision</span>
+        </a>
+        <a href="../06-places-search/PlacesSearch.html" class="flex flex-col items-center justify-center min-h-[56px] rounded-md text-dark-on-surface-variant">
+          <span class="material-symbols-rounded text-[24px]" aria-hidden="true">place</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Places</span>
+        </a>
+        <a href="../15-settings-about/SettingsAbout.html" class="flex flex-col items-center justify-center min-h-[56px] rounded-md text-dark-on-surface-variant">
+          <span class="material-symbols-rounded text-[24px]" aria-hidden="true">settings</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Settings</span>
+        </a>
+      </nav>
+    </div>
+
+  </div>
+  <script>
+    (function () {
+      const synth = window.speechSynthesis;
+      let preferredVoice = null;
+      function scoreVoice(v) {
+        const name = (v.name || '').toLowerCase(), lang = (v.lang || '').toLowerCase();
+        if (!lang.startsWith('en')) return -1;
+        let s = 0;
+        if (name.includes('natural') || name.includes('neural')) s += 100;
+        if (name.includes('online')) s += 45;
+        if (name.includes('google')) s += 40;
+        if (name.includes('enhanced') || name.includes('premium') || name.includes('siri')) s += 35;
+        if (/(abeo|ezinne|libby|sonia|ryan|aria|jenny|guy|samantha|daniel|karen|moira|tessa|serena)/.test(name)) s += 30;
+        if (lang === 'en-ng') s += 25; else if (lang === 'en-gb') s += 20; else if (lang === 'en-us') s += 15;
+        if (!v.localService) s += 10;
+        if (name.includes('espeak') || name.includes('compact')) s -= 80;
+        return s;
+      }
+      function pickVoice() {
+        if (!synth) return null;
+        const voices = synth.getVoices();
+        let best = null, bestScore = -999;
+        for (const v of voices) { const sc = scoreVoice(v); if (sc > bestScore) { bestScore = sc; best = v; } }
+        preferredVoice = best; return best;
+      }
+      if (synth) { pickVoice(); if (synth.addEventListener) synth.addEventListener('voiceschanged', pickVoice); else synth.onvoiceschanged = pickVoice; }
+      function formatForSpeech(t) {
+        return String(t || '').replace(/±\s*(\d+(?:\.\d+)?)\s*m\b/gi, 'about $1 metres').replace(/(\d+(?:\.\d+)?)\s*m\b/gi, '$1 metres').replace(/\bfps\b/gi, 'frames per second').replace(/\bGPS\b/g, 'G P S').replace(/\bSOS\b/g, 'S O S').replace(/\s*·\s*/g, ', ').replace(/\s+/g, ' ').trim();
+      }
+      function getRate() {
+        try { const r = parseFloat(localStorage.getItem('eyepath_voice_rate')); if (!isNaN(r) && r >= 0.7 && r <= 1.5) return r; } catch (e) {}
+        return 0.94;
+      }
+      window.speak = function (text, customRate) {
+        if (!synth || !text) return;
+        synth.cancel();
+        const voice = preferredVoice || pickVoice(), rate = typeof customRate === 'number' ? customRate : getRate();
+        const clean = formatForSpeech(text), clauses = clean.split(/(?<=[.!?])\s+/).filter(Boolean);
+        (clauses.length ? clauses : [clean]).forEach(function (clause) {
+          const u = new SpeechSynthesisUtterance(clause);
+          if (voice) { u.voice = voice; u.lang = voice.lang; } else { u.lang = 'en-GB'; }
+          u.rate = rate; u.pitch = 1.02; u.volume = 1.0;
+          synth.speak(u);
+        });
+      };
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EyePath — Live AI Vision</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9eabae2bf44cff31===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-navy': '#07182E',
+        'eyepath-blue': '#087FD6',
+        'deep-iris-blue': '#064E8A',
+        'sunflower-gold': '#FFB703',
+        'on-sunflower-gold': '#07182E',
+        'success': '#12805C',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4EF',
+        'on-success-container': '#003826',
+        'caution': '#B77900',
+        'on-caution': '#1F1F1F',
+        'caution-container': '#FFF4DC',
+        'on-caution-container': '#452B00',
+        'danger': '#C81E1E',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FDECEC',
+        'on-danger-container': '#690005',
+        'light-primary': '#064E8A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D3E4FF',
+        'light-on-primary-container': '#001C38',
+        'light-secondary': '#07182E',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#F7FAFC',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-container': '#EEF1F3',
+        'light-on-surface': '#0B1F33',
+        'light-on-surface-variant': '#36485E',
+        'light-outline': '#4E6077',
+        'light-outline-variant': '#C3C7C9',
+        'dark-primary': '#FFB703',
+        'dark-on-primary': '#07182E',
+        'dark-primary-container': '#064E8A',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#67AFFF',
+        'dark-on-secondary': '#07182E',
+        'dark-surface': '#07182E',
+        'dark-surface-card': '#0B1F33',
+        'dark-surface-container': '#1F3246',
+        'dark-on-surface': '#F7FAFC',
+        'dark-on-surface-variant': '#D1E4FF',
+        'dark-outline': '#9AADC6',
+        'dark-outline-variant': '#36485E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'card': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['18px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-midnight-navy text-dark-on-surface font-body antialiased">
+  <div class="relative min-h-screen max-w-[390px] mx-auto bg-midnight-navy overflow-hidden flex flex-col pb-36">
+
+    <!-- Blurred Atmospheric Background Image + Midnight Navy Blending Scrim -->
+    <div class="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBalZyRwBFRtSFV7MMchYQ2OSORifadv2KG4GHApnJ7aPvpTqnrod1no1pZTBtYPT4lsD2A0TxAwRPXfdb8_-SDRhXdEV3iFjQGKYLiHlVl2EWtKMdMvwp0Den7ib7JI9Ovk2A5zBLdGs4kVdiNetyS0-AF7LoI-jsXD2-rc-RvhfapdTJiVRmOqWK0RjQfRWsW8Dcv1N0eJz91CkMMNGS0X7j3dIMom9zYdXemQ4yVAdCspYqHJjFobV1N" alt class="w-full h-full object-cover object-center opacity-55 blur-xl scale-110 mix-blend-luminosity" data-stitch-original-src="9cd693b30f93c71f===../../uploads/743656957255006960-15357c.jpg">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBalZyRwBFRtSFV7MMchYQ2OSORifadv2KG4GHApnJ7aPvpTqnrod1no1pZTBtYPT4lsD2A0TxAwRPXfdb8_-SDRhXdEV3iFjQGKYLiHlVl2EWtKMdMvwp0Den7ib7JI9Ovk2A5zBLdGs4kVdiNetyS0-AF7LoI-jsXD2-rc-RvhfapdTJiVRmOqWK0RjQfRWsW8Dcv1N0eJz91CkMMNGS0X7j3dIMom9zYdXemQ4yVAdCspYqHJjFobV1N" alt class="absolute inset-0 w-full h-full object-cover object-center opacity-65 blur-xl scale-110 mix-blend-soft-light" data-stitch-original-src="9cd693b30f93c71f===../../uploads/743656957255006960-15357c.jpg">
+      <div class="absolute inset-0 bg-gradient-to-b from-midnight-navy/95 via-midnight-navy/75 to-midnight-navy"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="relative z-10 px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-sm bg-dark-surface-card/90 border-b border-dark-outline-variant">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-rounded text-[28px] text-sunflower-gold" aria-hidden="true">visibility</span>
+        <div class="flex flex-col">
+          <h1 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Live AI Vision</h1>
+          <span class="font-label text-label-sm text-sunflower-gold" data-design-text-token="label-sm">Camera Connected · 30 fps</span>
+        </div>
+      </div>
+
+      <button type="button" onclick="speak(&#39;Live AI Vision. Meta SAM and Meta DINO detected a hole 1.8 metres ahead on the left, steps 3.4 metres ahead, and a person 5.2 metres ahead.&#39;)" class="inline-flex items-center gap-gutter-xs min-h-[56px] px-gutter-md rounded-full bg-dark-surface-container text-dark-on-surface border border-dark-outline font-label text-label-md">
+        <span class="material-symbols-rounded text-[22px] text-sunflower-gold" aria-hidden="true">volume_up</span>
+        <span data-design-text-token="label-md">Speak Scene</span>
+      </button>
+    </header>
+
+    <main class="relative z-10 px-page-margin py-gutter-md flex flex-col gap-gutter-md">
+      <!-- Model Status Badges -->
+      <div class="grid grid-cols-2 gap-gutter-xs">
+        <div class="rounded-md bg-success text-on-success p-gutter-sm flex items-center gap-gutter-xs">
+          <span class="material-symbols-rounded text-[20px]" aria-hidden="true">check_circle</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Meta SAM: Ready</span>
+        </div>
+        <div class="rounded-md bg-success text-on-success p-gutter-sm flex items-center gap-gutter-xs">
+          <span class="material-symbols-rounded text-[20px]" aria-hidden="true">check_circle</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Meta DINO: Ready</span>
+        </div>
+      </div>
+
+      <!-- Camera Feed with Meta SAM Segmentation Masks & Meta DINO Labels -->
+      <section aria-label="Wearable camera feed with AI overlays" class="rounded-card bg-dark-surface-card border-2 border-sunflower-gold overflow-hidden">
+        <div class="relative w-full h-64">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCjxSB-YTZMsQR2PQ2UbMAbwUUT37Ac30pldtygKmd_72ExPTmKKgI2vIV2LHZOKV6vk7qs8iEChHkzC6wJaoBFkKC4JXN-gA5pt0DmNPlRO7GgXKMdmXUQyiGMfurbnYctNx6gi5YMkIvbB1Ts48My9Pv_qsULzsiJoseqhFMANynP-Lj234HqCbLX0JXV_9ry2xME1Co8Vgqkf3e5tHNBGKcrVJ1mI6c6jfbpo6lvlganO-WaEu5feCSMXFFQSIM" alt="Wearable camera view of campus walkway with Meta SAM segmentation outlines and Meta DINO object labels" class="w-full h-full object-cover" data-stitch-original-src="7c32573f2821b246===../../images/campus_walkway_vision.jpg">
+          <!-- Meta SAM Segmentation Overlays + Meta DINO Labels -->
+          <svg id="ai-overlay" viewBox="0 0 350 256" class="absolute inset-0 w-full h-full" aria-hidden="true">
+            <polyline points="40,250 110,120" stroke="#087FD6" stroke-width="4" stroke-dasharray="6 4" fill="none"></polyline>
+            <polyline points="310,250 235,120" stroke="#087FD6" stroke-width="4" stroke-dasharray="6 4" fill="none"></polyline>
+            <polygon points="55,195 125,188 135,225 45,230" fill="#C81E1E" fill-opacity="0.35" stroke="#C81E1E" stroke-width="3"></polygon>
+            <rect x="42" y="162" width="146" height="24" rx="6" fill="#C81E1E"></rect>
+            <text x="50" y="178" fill="#FFFFFF" font-size="11" font-weight="800">Hole · 1.8m Left · 96%</text>
+            <polygon points="210,148 295,148 305,178 205,178" fill="#FFB703" fill-opacity="0.35" stroke="#FFB703" stroke-width="3"></polygon>
+            <rect x="192" y="122" width="144" height="22" rx="6" fill="#FFB703"></rect>
+            <text x="200" y="137" fill="#07182E" font-size="11" font-weight="800">Steps · 3.4m · 92%</text>
+            <rect x="155" y="65" width="38" height="62" rx="4" fill="#087FD6" fill-opacity="0.22" stroke="#087FD6" stroke-width="2.5"></rect>
+            <rect x="122" y="42" width="126" height="20" rx="6" fill="#07182E"></rect>
+            <text x="129" y="56" fill="#FFFFFF" font-size="10.5" font-weight="700">Person · 5.2m · 94%</text>
+          </svg>
+        </div>
+
+        <!-- Overlay Toggle Bar for Helper Demo Mode -->
+        <div class="p-gutter-md bg-dark-surface-card text-dark-on-surface flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Helper Visual Overlay</span>
+            <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">SAM boundaries + DINO labels</span>
+          </div>
+          <button type="button" onclick="const o=document.getElementById(&#39;ai-overlay&#39;); o.hidden=!o.hidden; this.textContent=o.hidden?&#39;Overlay: OFF&#39;:&#39;Overlay: ON&#39;;" class="min-h-[48px] px-gutter-md rounded-full bg-sunflower-gold text-on-sunflower-gold font-label text-label-md">
+            Overlay: ON
+          </button>
+        </div>
+      </section>
+
+      <!-- AI System Fusion Card -->
+      <article class="rounded-card bg-dark-surface-card/90 border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-lg text-dark-on-surface" data-design-text-token="title-lg">AI Fusion Decision</h2>
+        <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
+          Combines <strong class="text-dark-on-surface">Meta DINO</strong> object recognition, <strong class="text-dark-on-surface">Meta SAM</strong> hole &amp; edge masks, laser distance (1.8m), and GPS route to issue: <strong class="text-sunflower-gold">&#34;Hole ahead, move right.&#34;</strong>
+        </p>
+      </article>
+
+      <!-- Privacy Toggle & Note -->
+      <article class="rounded-card bg-dark-surface-card/90 border border-dark-secondary p-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-rounded text-[26px] text-dark-secondary shrink-0" aria-hidden="true">shield_lock</span>
+          <div class="flex flex-col">
+            <span class="font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">On-Device Privacy Active</span>
+            <span class="font-body text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Video is processed for navigation and is not saved or shared.</span>
+          </div>
+        </div>
+        <input type="checkbox" checked aria-label="Keep video private and unsaved" class="w-7 h-7 rounded text-sunflower-gold bg-dark-surface-container border-2 border-sunflower-gold">
+      </article>
+    </main>
+
+    <!-- Persistent Raised Red SOS + 5-Tab Dark Bottom Navigation -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 flex flex-col items-center">
+      <a href="../13-sos-emergency/SOSEmergency.html" class="-mb-3 z-40 inline-flex items-center justify-center gap-gutter-xs min-h-[56px] px-gutter-lg rounded-full bg-danger text-on-danger border-4 border-midnight-navy font-label text-label-lg shadow-md">
+        <span class="material-symbols-rounded text-[24px]" aria-hidden="true">sos</span>
+        <span data-design-text-token="label-lg">SOS Emergency</span>
+      </a>
+      <nav aria-label="Primary navigation" class="w-full bg-dark-surface-card border-t-2 border-dark-outline-variant pt-4 pb-gutter-sm px-gutter-xs grid grid-cols-5 gap-gutter-xs">
+        <a href="../05-home-dashboard/HomeDashboard.html" class="flex flex-col items-center justify-center min-h-[56px] rounded-md text-dark-on-surface-variant">
+          <span class="material-symbols-rounded text-[24px]" aria-hidden="true">home</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+        </a>
+        <a href="../07-active-navigation/ActiveNavigation.html" class="flex flex-col items-center justify-center min-h-[56px] rounded-md text-dark-on-surface-variant">
+          <span class="material-symbols-rounded text-[24px]" aria-hidden="true">map</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Map</span>
+        </a>
+        <a href="../10-live-ai-vision/LiveAIVision.html" aria-current="page" class="flex flex-col items-center justify-center min-h-[56px] rounded-md bg-sunflower-gold text-on-sunflower-gold">
+          <span class="material-symbols-rounded text-[24px]" aria-hidden="true">visibility</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Vision</span>
+        </a>
+        <a href="../06-places-search/PlacesSearch.html" class="flex flex-col items-center justify-center min-h-[56px] rounded-md text-dark-on-surface-variant">
+          <span class="material-symbols-rounded text-[24px]" aria-hidden="true">place</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Places</span>
+        </a>
+        <a href="../15-settings-about/SettingsAbout.html" class="flex flex-col items-center justify-center min-h-[56px] rounded-md text-dark-on-surface-variant">
+          <span class="material-symbols-rounded text-[24px]" aria-hidden="true">settings</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Settings</span>
+        </a>
+      </nav>
+    </div>
+
+  </div>
+  <script>
+    (function () {
+      const synth = window.speechSynthesis;
+      let preferredVoice = null;
+      function scoreVoice(v) {
+        const name = (v.name || '').toLowerCase(), lang = (v.lang || '').toLowerCase();
+        if (!lang.startsWith('en')) return -1;
+        let s = 0;
+        if (name.includes('natural') || name.includes('neural')) s += 100;
+        if (name.includes('online')) s += 45;
+        if (name.includes('google')) s += 40;
+        if (name.includes('enhanced') || name.includes('premium') || name.includes('siri')) s += 35;
+        if (/(abeo|ezinne|libby|sonia|ryan|aria|jenny|guy|samantha|daniel|karen|moira|tessa|serena)/.test(name)) s += 30;
+        if (lang === 'en-ng') s += 25; else if (lang === 'en-gb') s += 20; else if (lang === 'en-us') s += 15;
+        if (!v.localService) s += 10;
+        if (name.includes('espeak') || name.includes('compact')) s -= 80;
+        return s;
+      }
+      function pickVoice() {
+        if (!synth) return null;
+        const voices = synth.getVoices();
+        let best = null, bestScore = -999;
+        for (const v of voices) { const sc = scoreVoice(v); if (sc > bestScore) { bestScore = sc; best = v; } }
+        preferredVoice = best; return best;
+      }
+      if (synth) { pickVoice(); if (synth.addEventListener) synth.addEventListener('voiceschanged', pickVoice); else synth.onvoiceschanged = pickVoice; }
+      function formatForSpeech(t) {
+        return String(t || '').replace(/±\s*(\d+(?:\.\d+)?)\s*m\b/gi, 'about $1 metres').replace(/(\d+(?:\.\d+)?)\s*m\b/gi, '$1 metres').replace(/\bfps\b/gi, 'frames per second').replace(/\bGPS\b/g, 'G P S').replace(/\bSOS\b/g, 'S O S').replace(/\s*·\s*/g, ', ').replace(/\s+/g, ' ').trim();
+      }
+      function getRate() {
+        try { const r = parseFloat(localStorage.getItem('eyepath_voice_rate')); if (!isNaN(r) && r >= 0.7 && r <= 1.5) return r; } catch (e) {}
+        return 0.94;
+      }
+      window.speak = function (text, customRate) {
+        if (!synth || !text) return;
+        synth.cancel();
+        const voice = preferredVoice || pickVoice(), rate = typeof customRate === 'number' ? customRate : getRate();
+        const clean = formatForSpeech(text), clauses = clean.split(/(?<=[.!?])\s+/).filter(Boolean);
+        (clauses.length ? clauses : [clean]).forEach(function (clause) {
+          const u = new SpeechSynthesisUtterance(clause);
+          if (voice) { u.voice = voice; u.lang = voice.lang; } else { u.lang = 'en-GB'; }
+          u.rate = rate; u.pitch = 1.02; u.volume = 1.0;
+          synth.speak(u);
+        });
+      };
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "EyePath",
+  "description": "Assistive GPS navigation, hazard alert, and AI vision companion app for blind and low-vision users.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

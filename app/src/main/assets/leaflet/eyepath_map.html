@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>EyePath ABU Samaru Campus Map</title>
+  <link rel="stylesheet" href="file:///android_asset/leaflet/leaflet.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body, #map {
+      width: 100%;
+      height: 100%;
+      background: #07182E;
+      font-family: sans-serif;
+      overflow: hidden;
+    }
+    /* Lightweight high-contrast dark tint without expensive GPU CSS filters */
+    .eyepath-dark-tiles {
+      background: #040F1F;
+    }
+    .eyepath-dark-tiles .leaflet-tile-pane {
+      opacity: 0.42;
+    }
+    .marker-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 11px;
+      color: #FFFFFF;
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+      white-space: nowrap;
+      padding: 2px 7px;
+    }
+    .marker-campus { background: #064E8A; border-color: #FFB703; color: #FFB703; }
+    .marker-drain { background: #C81E1E; }
+    .marker-steps { background: #B77900; }
+    .marker-hole { background: #C81E1E; }
+    .marker-dest { background: #FFB703; color: #07182E; border-color: #07182E; }
+    .marker-user {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #087FD6;
+      border: 3.5px solid #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(8, 127, 214, 0.35);
+    }
+  </style>
+</head>
+<body>
+  <div id="map" role="region" aria-label="Interactive ABU Samaru campus navigation map"></div>
+  <script src="file:///android_asset/leaflet/leaflet.js"></script>
+  <script>
+    const ABU_CENTER = [11.1512, 7.6546];
+    const HAZARDS = [
+      { id: 'drain', label: 'Drainage (1.5m)', lat: 11.1516, lng: 7.6541, cls: 'marker-drain', popup: '<b>Drainage Hazard</b><br/>Open roadside drain · Move left' },
+      { id: 'steps', label: 'Steps (2.2m)', lat: 11.1520, lng: 7.6551, cls: 'marker-steps', popup: '<b>Concrete Steps</b><br/>3 steps ahead · Slow down' },
+      { id: 'hole', label: 'Hole (1.8m)', lat: 11.1510, lng: 7.6549, cls: 'marker-hole', popup: '<b>Roadway Hole</b><br/>1.8m ahead · Move right' }
+    ];
+
+    let state = {
+      userLat: 11.1508,
+      userLng: 7.6542,
+      destLat: 11.1524,
+      destLng: 7.6558,
+      destName: 'SLT Main Lecture Theatre',
+      satellite: false,
+      highContrastDark: false,
+      googleApiKey: ''
+    };
+
+    let leafletMap = null;
+    let osmLayer = null;
+    let esriLayer = null;
+    let userMarker = null;
+    let destMarker = null;
+    let lastDestName = '';
+    let routeLine = null;
+    let resizeObserver = null;
+    let resizeTimer = null;
+    let initTimers = [];
+    let lastWidth = 0;
+    let lastHeight = 0;
+    let googleMap = null;
+    let googleRoute = null;
+    let googleUserMarker = null;
+    let googleDestMarker = null;
+    let usingGoogle = false;
+
+    function escapeHtml(text) {
+      return String(text || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function isValidCoord(lat, lng) {
+      return typeof lat === 'number' && typeof lng === 'number' && isFinite(lat) && isFinite(lng);
+    }
+
+    function buildWaypoints(uLat, uLng, dLat, dLng) {
+      const midLat = (uLat + dLat) / 2 + 0.00025;
+      const midLng = (uLng + dLng) / 2 - 0.00018;
+      return [
+        [uLat, uLng],
+        [(uLat + midLat) / 2, uLng + 0.00015],
+        [midLat, midLng],
+        [dLat, dLng]
+      ];
+    }
+
+    function clearTimers() {
+      if (resizeTimer) {
+        clearTimeout(resizeTimer);
+        resizeTimer = null;
+      }
+      initTimers.forEach(function (id) { clearTimeout(id); });
+      initTimers = [];
+    }
+
+    function scheduleInvalidate(force) {
+      if (!leafletMap) return;
+      const container = document.getElementById('map');
+      if (!container) return;
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      if (w <= 0 || h <= 0) return;
+      if (!force && w === lastWidth && h === lastHeight) return;
+      lastWidth = w;
+      lastHeight = h;
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        resizeTimer = null;
+        if (leafletMap) {
+          try {
+            leafletMap.invalidateSize({ animate: false, debounceMoveend: true });
+          } catch (_) {}
+        }
+      }, 60);
+    }
+
+    function initLeaflet() {
+      usingGoogle = false;
+      if (leafletMap) return;
+      if (typeof L === 'undefined') return;
+      const container = document.getElementById('map');
+      if (!container) return;
+
+      try {
+        container.innerHTML = '';
+
+        leafletMap = L.map('map', {
+          center: ABU_CENTER,
+          zoom: 16,
+          zoomControl: true,
+          attributionControl: true,
+          preferCanvas: true,
+          fadeAnimation: false,
+          zoomAnimation: false,
+          markerZoomAnimation: false
+        });
+
+        osmLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          keepBuffer: 1,
+          updateWhenZooming: false,
+          updateWhenIdle: true,
+          attribution: '© OpenStreetMap'
+        });
+        osmLayer.on('tileerror', function () {});
+
+        esriLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+          maxZoom: 19,
+          keepBuffer: 1,
+          updateWhenZooming: false,
+          updateWhenIdle: true,
+          attribution: '© Esri World Imagery'
+        });
+        esriLayer.on('tileerror', function () {});
+
+        (state.satellite ? esriLayer : osmLayer).addTo(leafletMap);
+
+        // ABU Samaru Campus marker
+        L.marker(ABU_CENTER, {
+          icon: L.divIcon({
+            className: '',
+            html: '<div class="marker-badge marker-campus">ABU Samaru</div>',
+            iconSize: [96, 24],
+            iconAnchor: [48, 12]
+          })
+        }).addTo(leafletMap).bindPopup('<b>Ahmadu Bello University</b><br/>Samaru Campus Center (11.1512, 7.6546)');
+
+        // Hazard markers: drainage, steps, hole
+        HAZARDS.forEach(function (h) {
+          L.marker([h.lat, h.lng], {
+            icon: L.divIcon({
+              className: '',
+              html: '<div class="marker-badge ' + h.cls + '">' + escapeHtml(h.label) + '</div>',
+              iconSize: [108, 24],
+              iconAnchor: [54, 12]
+            })
+          }).addTo(leafletMap).bindPopup(h.popup);
+        });
+
+        updateLeafletOverlays();
+
+        lastWidth = container.clientWidth;
+        lastHeight = container.clientHeight;
+        initTimers.push(setTimeout(function () { scheduleInvalidate(true); }, 180));
+        initTimers.push(setTimeout(function () { scheduleInvalidate(true); }, 500));
+
+        if (typeof ResizeObserver !== 'undefined') {
+          if (resizeObserver) resizeObserver.disconnect();
+          resizeObserver = new ResizeObserver(function () {
+            scheduleInvalidate(false);
+          });
+          resizeObserver.observe(container);
+        }
+      } catch (_) {}
+    }
+
+    function updateLeafletOverlays() {
+      if (!leafletMap) return;
+      const mapEl = document.getElementById('map');
+      if (mapEl) {
+        if (state.highContrastDark && !state.satellite) {
+          mapEl.classList.add('eyepath-dark-tiles');
+        } else {
+          mapEl.classList.remove('eyepath-dark-tiles');
+        }
+      }
+
+      if (state.satellite) {
+        if (leafletMap.hasLayer(osmLayer)) leafletMap.removeLayer(osmLayer);
+        if (!leafletMap.hasLayer(esriLayer)) esriLayer.addTo(leafletMap);
+      } else {
+        if (leafletMap.hasLayer(esriLayer)) leafletMap.removeLayer(esriLayer);
+        if (!leafletMap.hasLayer(osmLayer)) osmLayer.addTo(leafletMap);
+      }
+
+      const uLat = isValidCoord(state.userLat, state.userLng) ? state.userLat : ABU_CENTER[0];
+      const uLng = isValidCoord(state.userLat, state.userLng) ? state.userLng : ABU_CENTER[1];
+      const dLat = isValidCoord(state.destLat, state.destLng) ? state.destLat : ABU_CENTER[0];
+      const dLng = isValidCoord(state.destLat, state.destLng) ? state.destLng : ABU_CENTER[1];
+      const safeDestName = escapeHtml(state.destName);
+      const shortDestLabel = escapeHtml(String(state.destName || 'Destination').slice(0, 18));
+
+      if (userMarker) {
+        userMarker.setLatLng([uLat, uLng]);
+      } else {
+        userMarker = L.marker([uLat, uLng], {
+          icon: L.divIcon({
+            className: '',
+            html: '<div class="marker-user" title="Your live GPS location"></div>',
+            iconSize: [22, 22],
+            iconAnchor: [11, 11]
+          })
+        }).addTo(leafletMap).bindPopup('<b>Your Location</b><br/>GPS Locked');
+      }
+
+      if (destMarker && lastDestName === state.destName) {
+        destMarker.setLatLng([dLat, dLng]);
+      } else {
+        if (destMarker) leafletMap.removeLayer(destMarker);
+        lastDestName = state.destName;
+        destMarker = L.marker([dLat, dLng], {
+          icon: L.divIcon({
+            className: '',
+            html: '<div class="marker-badge marker-dest">' + shortDestLabel + '</div>',
+            iconSize: [130, 24],
+            iconAnchor: [65, 12]
+          })
+        }).addTo(leafletMap).bindPopup('<b>Destination</b><br/>' + safeDestName);
+      }
+
+      const pts = buildWaypoints(uLat, uLng, dLat, dLng);
+      const routeStyle = {
+        color: state.highContrastDark ? '#FFB703' : '#087FD6',
+        weight: state.highContrastDark ? 7 : 6,
+        opacity: 0.95,
+        dashArray: state.highContrastDark ? null : '10, 8'
+      };
+      if (routeLine) {
+        routeLine.setLatLngs(pts);
+        routeLine.setStyle(routeStyle);
+      } else {
+        routeLine = L.polyline(pts, routeStyle).addTo(leafletMap);
+      }
+    }
+
+    window.initGoogleMap = function () {
+      if (!window.google || !window.google.maps) {
+        initLeaflet();
+        return;
+      }
+      usingGoogle = true;
+      if (resizeObserver) {
+        resizeObserver.disconnect();
+        resizeObserver = null;
+      }
+      clearTimers();
+      googleMap = new google.maps.Map(document.getElementById('map'), {
+        center: { lat: ABU_CENTER[0], lng: ABU_CENTER[1] },
+        zoom: 16,
+        mapTypeId: state.satellite ? 'hybrid' : 'roadmap',
+        disableDefaultUI: false
+      });
+
+      new google.maps.Marker({
+        position: { lat: ABU_CENTER[0], lng: ABU_CENTER[1] },
+        map: googleMap,
+        title: 'ABU Samaru Campus'
+      });
+
+      HAZARDS.forEach(function (h) {
+        new google.maps.Marker({
+          position: { lat: h.lat, lng: h.lng },
+          map: googleMap,
+          title: h.label
+        });
+      });
+
+      updateGoogleOverlays();
+    };
+
+    function updateGoogleOverlays() {
+      if (!googleMap || !window.google) return;
+      googleMap.setMapTypeId(state.satellite ? 'hybrid' : 'roadmap');
+      if (googleUserMarker) googleUserMarker.setMap(null);
+      googleUserMarker = new google.maps.Marker({
+        position: { lat: state.userLat, lng: state.userLng },
+        map: googleMap,
+        title: 'Your Location'
+      });
+      if (googleDestMarker) googleDestMarker.setMap(null);
+      googleDestMarker = new google.maps.Marker({
+        position: { lat: state.destLat, lng: state.destLng },
+        map: googleMap,
+        title: state.destName
+      });
+      if (googleRoute) googleRoute.setMap(null);
+      const pts = buildWaypoints(state.userLat, state.userLng, state.destLat, state.destLng)
+        .map(function (p) { return { lat: p[0], lng: p[1] }; });
+      googleRoute = new google.maps.Polyline({
+        path: pts,
+        geodesic: true,
+        strokeColor: state.highContrastDark ? '#FFB703' : '#087FD6',
+        strokeOpacity: 1.0,
+        strokeWeight: 6
+      });
+      googleRoute.setMap(googleMap);
+    }
+
+    window.updateEyePathMap = function (nextConfig) {
+      const prevKey = state.googleApiKey;
+      state = Object.assign({}, state, nextConfig || {});
+      if (state.googleApiKey && state.googleApiKey.length > 5 && state.googleApiKey !== prevKey && !usingGoogle) {
+        const script = document.createElement('script');
+        script.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(state.googleApiKey) + '&callback=initGoogleMap';
+        script.async = true;
+        script.onerror = function () { initLeaflet(); };
+        document.head.appendChild(script);
+        return;
+      }
+      if (usingGoogle && googleMap) {
+        updateGoogleOverlays();
+      } else {
+        initLeaflet();
+        updateLeafletOverlays();
+      }
+    };
+
+    window.recenterEyePathMap = function (lat, lng, zoom) {
+      const targetLat = isValidCoord(lat, lng) ? lat : state.userLat;
+      const targetLng = isValidCoord(lat, lng) ? lng : state.userLng;
+      const targetZoom = typeof zoom === 'number' && isFinite(zoom) ? zoom : 16;
+      if (usingGoogle && googleMap) {
+        googleMap.setCenter({ lat: targetLat, lng: targetLng });
+        googleMap.setZoom(targetZoom);
+      } else if (leafletMap) {
+        leafletMap.setView([targetLat, targetLng], targetZoom, { animate: false });
+      }
+    };
+
+    window.invalidateMapSize = function () {
+      if (leafletMap) {
+        scheduleInvalidate(true);
+      } else if (usingGoogle && googleMap && window.google) {
+        google.maps.event.trigger(googleMap, 'resize');
+      }
+    };
+
+    window.disposeEyePathMap = function () {
+      clearTimers();
+      if (resizeObserver) {
+        resizeObserver.disconnect();
+        resizeObserver = null;
+      }
+      if (leafletMap) {
+        try {
+          leafletMap.remove();
+        } catch (_) {}
+        leafletMap = null;
+      }
+      userMarker = null;
+      destMarker = null;
+      routeLine = null;
+    };
+
+    window.addEventListener('pagehide', window.disposeEyePathMap);
+    window.addEventListener('beforeunload', window.disposeEyePathMap);
+
+    initLeaflet();
+  </script>
+</body>
+</html>

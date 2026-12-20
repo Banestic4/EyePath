@@ -1,0 +1,325 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EyePath — Home Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9eabae2bf44cff31===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-navy': '#07182E',
+        'eyepath-blue': '#087FD6',
+        'deep-iris-blue': '#064E8A',
+        'sunflower-gold': '#FFB703',
+        'on-sunflower-gold': '#07182E',
+        'success': '#12805C',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4EF',
+        'on-success-container': '#003826',
+        'caution': '#B77900',
+        'on-caution': '#1F1F1F',
+        'caution-container': '#FFF4DC',
+        'on-caution-container': '#452B00',
+        'danger': '#C81E1E',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FDECEC',
+        'on-danger-container': '#690005',
+        'light-primary': '#064E8A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D3E4FF',
+        'light-on-primary-container': '#001C38',
+        'light-secondary': '#07182E',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#F7FAFC',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-container': '#EEF1F3',
+        'light-on-surface': '#0B1F33',
+        'light-on-surface-variant': '#36485E',
+        'light-outline': '#4E6077',
+        'light-outline-variant': '#C3C7C9',
+        'dark-primary': '#FFB703',
+        'dark-on-primary': '#07182E',
+        'dark-primary-container': '#064E8A',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#67AFFF',
+        'dark-on-secondary': '#07182E',
+        'dark-surface': '#07182E',
+        'dark-surface-card': '#0B1F33',
+        'dark-surface-container': '#1F3246',
+        'dark-on-surface': '#F7FAFC',
+        'dark-on-surface-variant': '#D1E4FF',
+        'dark-outline': '#9AADC6',
+        'dark-outline-variant': '#36485E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'card': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['18px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-midnight-navy text-dark-on-surface font-body antialiased">
+  <div class="relative min-h-screen max-w-[390px] mx-auto bg-midnight-navy overflow-hidden flex flex-col pb-36">
+
+    <!-- Blurred Atmospheric Background Image + Midnight Navy Blending Scrim -->
+    <div class="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBalZyRwBFRtSFV7MMchYQ2OSORifadv2KG4GHApnJ7aPvpTqnrod1no1pZTBtYPT4lsD2A0TxAwRPXfdb8_-SDRhXdEV3iFjQGKYLiHlVl2EWtKMdMvwp0Den7ib7JI9Ovk2A5zBLdGs4kVdiNetyS0-AF7LoI-jsXD2-rc-RvhfapdTJiVRmOqWK0RjQfRWsW8Dcv1N0eJz91CkMMNGS0X7j3dIMom9zYdXemQ4yVAdCspYqHJjFobV1N" alt class="w-full h-full object-cover object-center opacity-55 blur-xl scale-110 mix-blend-luminosity" data-stitch-original-src="9cd693b30f93c71f===../../uploads/743656957255006960-15357c.jpg">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBalZyRwBFRtSFV7MMchYQ2OSORifadv2KG4GHApnJ7aPvpTqnrod1no1pZTBtYPT4lsD2A0TxAwRPXfdb8_-SDRhXdEV3iFjQGKYLiHlVl2EWtKMdMvwp0Den7ib7JI9Ovk2A5zBLdGs4kVdiNetyS0-AF7LoI-jsXD2-rc-RvhfapdTJiVRmOqWK0RjQfRWsW8Dcv1N0eJz91CkMMNGS0X7j3dIMom9zYdXemQ4yVAdCspYqHJjFobV1N" alt class="absolute inset-0 w-full h-full object-cover object-center opacity-65 blur-xl scale-110 mix-blend-soft-light" data-stitch-original-src="9cd693b30f93c71f===../../uploads/743656957255006960-15357c.jpg">
+      <div class="absolute inset-0 bg-gradient-to-b from-midnight-navy/95 via-midnight-navy/75 to-midnight-navy"></div>
+    </div>
+
+    <!-- Consistent Dark App Header -->
+    <header class="relative z-10 px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-sm bg-dark-surface-card/90 border-b border-dark-outline-variant">
+      <div class="flex items-center gap-gutter-sm">
+        <svg width="36" height="36" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M22 44C32 24 46 16 60 16C74 16 88 24 98 44" stroke="#FFB703" stroke-width="8" stroke-linecap="round"></path>
+          <circle cx="60" cy="66" r="44" fill="#FFFFFF" stroke="#087FD6" stroke-width="6"></circle>
+          <circle cx="60" cy="66" r="28" fill="#064E8A"></circle>
+          <circle cx="60" cy="66" r="16" fill="#FFB703"></circle>
+          <circle cx="60" cy="66" r="9" fill="#07182E"></circle>
+          <circle cx="66" cy="59" r="4" fill="#FFFFFF"></circle>
+        </svg>
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">EyePath</span>
+          <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">ABU Samaru Campus</span>
+        </div>
+      </div>
+
+      <button type="button" onclick="speak(&#39;Good morning Sadiq. EyePath device is connected, battery 86 percent, GPS accuracy 3 metres, Meta SAM and Meta DINO are ready.&#39;)" class="inline-flex items-center gap-gutter-xs min-h-[56px] px-gutter-md rounded-full bg-dark-surface-container text-dark-on-surface border border-dark-outline font-label text-label-md">
+        <span class="material-symbols-rounded text-[22px] text-sunflower-gold" aria-hidden="true">volume_up</span>
+        <span data-design-text-token="label-md">Read</span>
+      </button>
+    </header>
+
+    <main class="relative z-10 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Greeting -->
+      <section class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">Good morning, Sadiq</h1>
+        <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
+          Wear your clip, keep your phone in your pocket.
+        </p>
+      </section>
+
+      <!-- Large Device Connected Card -->
+      <a href="../12-device-management/DeviceManagement.html" class="rounded-card bg-dark-surface-card/90 text-dark-on-surface p-gutter-lg flex flex-col gap-gutter-md border-2 border-sunflower-gold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sunflower-gold">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-rounded text-[28px] text-sunflower-gold" aria-hidden="true">check_circle</span>
+            <span class="font-title text-title-lg" data-design-text-token="title-lg">Device Connected</span>
+          </div>
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-sunflower-gold text-on-sunflower-gold font-label text-label-sm" data-design-text-token="label-sm">86% Battery</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="rounded-md bg-dark-surface-container p-gutter-sm flex items-center gap-gutter-xs">
+            <span class="material-symbols-rounded text-[20px] text-sunflower-gold" aria-hidden="true">gps_fixed</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">GPS ±3m High</span>
+          </div>
+          <div class="rounded-md bg-dark-surface-container p-gutter-sm flex items-center gap-gutter-xs">
+            <span class="material-symbols-rounded text-[20px] text-sunflower-gold" aria-hidden="true">neurology</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">SAM + DINO Ready</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Huge Start Navigation Button + Voice Command -->
+      <section class="flex flex-col gap-gutter-sm">
+        <a href="../06-places-search/PlacesSearch.html" class="w-full min-h-[72px] px-gutter-lg rounded-full bg-light-surface-card text-midnight-navy font-headline text-headline-md flex items-center justify-center gap-gutter-sm shadow-sm focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sunflower-gold">
+          <span class="material-symbols-rounded text-[30px]" aria-hidden="true">navigation</span>
+          <span data-design-text-token="headline-md">Start Navigation</span>
+        </a>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <a href="../10-live-ai-vision/LiveAIVision.html" class="min-h-[56px] px-gutter-md rounded-full bg-dark-surface-container border border-dark-outline text-dark-on-surface font-label text-label-md flex items-center justify-center gap-gutter-xs">
+            <span class="material-symbols-rounded text-[22px] text-dark-secondary" aria-hidden="true">visibility</span>
+            <span data-design-text-token="label-md">Live AI Vision</span>
+          </a>
+          <a href="../11-voice-language-settings/VoiceLanguageSettings.html" class="min-h-[56px] px-gutter-md rounded-full bg-sunflower-gold text-on-sunflower-gold font-label text-label-md flex items-center justify-center gap-gutter-xs">
+            <span class="material-symbols-rounded text-[22px]" aria-hidden="true">mic</span>
+            <span data-design-text-token="label-md">Voice Settings</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Quick Destinations -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-lg text-dark-on-surface" data-design-text-token="title-lg">Quick Destinations</h2>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <a href="../07-active-navigation/ActiveNavigation.html" class="rounded-card bg-dark-surface-card/90 border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs hover:border-sunflower-gold">
+            <span class="material-symbols-rounded text-[28px] text-sunflower-gold" aria-hidden="true">school</span>
+            <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Lecture Hall</span>
+            <span class="font-body text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">140m · 2 min</span>
+          </a>
+
+          <a href="../07-active-navigation/ActiveNavigation.html" class="rounded-card bg-dark-surface-card/90 border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs hover:border-sunflower-gold">
+            <span class="material-symbols-rounded text-[28px] text-sunflower-gold" aria-hidden="true">local_library</span>
+            <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Library</span>
+            <span class="font-body text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">280m · 4 min</span>
+          </a>
+
+          <a href="../07-active-navigation/ActiveNavigation.html" class="rounded-card bg-dark-surface-card/90 border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs hover:border-sunflower-gold">
+            <span class="material-symbols-rounded text-[28px] text-sunflower-gold" aria-hidden="true">hotel</span>
+            <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Hostel</span>
+            <span class="font-body text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">420m · 6 min</span>
+          </a>
+
+          <a href="../07-active-navigation/ActiveNavigation.html" class="rounded-card bg-dark-surface-card/90 border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs hover:border-sunflower-gold">
+            <span class="material-symbols-rounded text-[28px] text-sunflower-gold" aria-hidden="true">wc</span>
+            <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Toilet</span>
+            <span class="font-body text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">65m · 1 min</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Recent Route -->
+      <article class="rounded-card bg-dark-surface-card/90 border border-dark-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex flex-col">
+          <span class="font-label text-label-sm text-sunflower-gold" data-design-text-token="label-sm">Recent Route</span>
+          <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Faculty of Engineering</span>
+          <span class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">350m · Yesterday</span>
+        </div>
+        <a href="../07-active-navigation/ActiveNavigation.html" class="inline-flex items-center gap-gutter-xs min-h-[56px] px-gutter-md rounded-full bg-dark-surface-container border border-dark-outline text-dark-on-surface font-label text-label-md shrink-0">
+          <span class="material-symbols-rounded text-[22px] text-sunflower-gold" aria-hidden="true">replay</span>
+          <span data-design-text-token="label-md">Repeat</span>
+        </a>
+      </article>
+    </main>
+
+    <!-- Persistent Raised Red SOS + 5-Tab Dark Bottom Navigation -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 flex flex-col items-center">
+      <a href="../13-sos-emergency/SOSEmergency.html" class="-mb-3 z-40 inline-flex items-center justify-center gap-gutter-xs min-h-[56px] px-gutter-lg rounded-full bg-danger text-on-danger border-4 border-midnight-navy font-label text-label-lg shadow-md">
+        <span class="material-symbols-rounded text-[24px]" aria-hidden="true">sos</span>
+        <span data-design-text-token="label-lg">SOS Emergency</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="w-full bg-dark-surface-card border-t-2 border-dark-outline-variant pt-4 pb-gutter-sm px-gutter-xs grid grid-cols-5 gap-gutter-xs">
+        <a href="../05-home-dashboard/HomeDashboard.html" aria-current="page" class="flex flex-col items-center justify-center min-h-[56px] rounded-md bg-sunflower-gold text-on-sunflower-gold">
+          <span class="material-symbols-rounded text-[24px]" aria-hidden="true">home</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+        </a>
+        <a href="../07-active-navigation/ActiveNavigation.html" class="flex flex-col items-center justify-center min-h-[56px] rounded-md text-dark-on-surface-variant">
+          <span class="material-symbols-rounded text-[24px]" aria-hidden="true">map</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Map</span>
+        </a>
+        <a href="../10-live-ai-vision/LiveAIVision.html" class="flex flex-col items-center justify-center min-h-[56px] rounded-md text-dark-on-surface-variant">
+          <span class="material-symbols-rounded text-[24px]" aria-hidden="true">visibility</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Vision</span>
+        </a>
+        <a href="../06-places-search/PlacesSearch.html" class="flex flex-col items-center justify-center min-h-[56px] rounded-md text-dark-on-surface-variant">
+          <span class="material-symbols-rounded text-[24px]" aria-hidden="true">place</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Places</span>
+        </a>
+        <a href="../15-settings-about/SettingsAbout.html" class="flex flex-col items-center justify-center min-h-[56px] rounded-md text-dark-on-surface-variant">
+          <span class="material-symbols-rounded text-[24px]" aria-hidden="true">settings</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Settings</span>
+        </a>
+      </nav>
+    </div>
+
+  </div>
+  <script>
+    (function () {
+      const synth = window.speechSynthesis;
+      let preferredVoice = null;
+      function scoreVoice(v) {
+        const name = (v.name || '').toLowerCase(), lang = (v.lang || '').toLowerCase();
+        if (!lang.startsWith('en')) return -1;
+        let s = 0;
+        if (name.includes('natural') || name.includes('neural')) s += 100;
+        if (name.includes('online')) s += 45;
+        if (name.includes('google')) s += 40;
+        if (name.includes('enhanced') || name.includes('premium') || name.includes('siri')) s += 35;
+        if (/(abeo|ezinne|libby|sonia|ryan|aria|jenny|guy|samantha|daniel|karen|moira|tessa|serena)/.test(name)) s += 30;
+        if (lang === 'en-ng') s += 25; else if (lang === 'en-gb') s += 20; else if (lang === 'en-us') s += 15;
+        if (!v.localService) s += 10;
+        if (name.includes('espeak') || name.includes('compact')) s -= 80;
+        return s;
+      }
+      function pickVoice() {
+        if (!synth) return null;
+        const voices = synth.getVoices();
+        let best = null, bestScore = -999;
+        for (const v of voices) { const sc = scoreVoice(v); if (sc > bestScore) { bestScore = sc; best = v; } }
+        preferredVoice = best; return best;
+      }
+      if (synth) { pickVoice(); if (synth.addEventListener) synth.addEventListener('voiceschanged', pickVoice); else synth.onvoiceschanged = pickVoice; }
+      function formatForSpeech(t) {
+        return String(t || '').replace(/±\s*(\d+(?:\.\d+)?)\s*m\b/gi, 'about $1 metres').replace(/(\d+(?:\.\d+)?)\s*m\b/gi, '$1 metres').replace(/\bfps\b/gi, 'frames per second').replace(/\bGPS\b/g, 'G P S').replace(/\bSOS\b/g, 'S O S').replace(/\s*·\s*/g, ', ').replace(/\s+/g, ' ').trim();
+      }
+      function getRate() {
+        try { const r = parseFloat(localStorage.getItem('eyepath_voice_rate')); if (!isNaN(r) && r >= 0.7 && r <= 1.5) return r; } catch (e) {}
+        return 0.94;
+      }
+      window.speak = function (text, customRate) {
+        if (!synth || !text) return;
+        synth.cancel();
+        const voice = preferredVoice || pickVoice(), rate = typeof customRate === 'number' ? customRate : getRate();
+        const clean = formatForSpeech(text), clauses = clean.split(/(?<=[.!?])\s+/).filter(Boolean);
+        (clauses.length ? clauses : [clean]).forEach(function (clause) {
+          const u = new SpeechSynthesisUtterance(clause);
+          if (voice) { u.voice = voice; u.lang = voice.lang; } else { u.lang = 'en-GB'; }
+          u.rate = rate; u.pitch = 1.02; u.volume = 1.0;
+          synth.speak(u);
+        });
+      };
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07182E" />
+  <meta name="description" content="EyePath assistive navigation web app — interactive ABU Samaru campus map, live GPS routing, hazard alerts, and US English voice guidance." />
+  <title>EyePath — Assistive GPS &amp; Voice Navigation</title>
+  <link rel="icon" type="image/jpeg" href="./assets/eyepath_icon.jpg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./leaflet/leaflet.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="ep-bg" aria-hidden="true">
+    <img id="ep-bg-image" src="./assets/img_eyepath_bg.jpg" alt="" />
+    <div id="ep-bg-scrim" class="ep-bg-scrim"></div>
+  </div>
+
+  <div id="ep-live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="ep-toast" class="ep-toast" role="status" aria-live="polite" hidden></div>
+
+  <div id="ep-app" class="ep-app-shell"></div>
+
+  <!-- Optional developer override: set window.VITE_GOOGLE_MAPS_API_KEY before app.js to upgrade from OpenStreetMap to Google Maps. -->
+  <script src="./leaflet/leaflet.js"></script>
+  <script src="./js/data.js"></script>
+  <script src="./js/voice.js"></script>
+  <script src="./js/map.js"></script>
+  <script src="./js/screens.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
